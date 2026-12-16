@@ -1,5 +1,5 @@
 // Service worker de SELFIE UG: guarda una copia para abrir la app sin conexión.
-const CACHE = 'selfie-ug-v1';
+const CACHE = 'selfie-ug-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

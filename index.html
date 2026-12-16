@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELFIE UG — Transformación Digital Educativa | FCI-071-2023</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ug: {
+              dark: '#00385c',
+              primary: '#005a8d',
+              light: '#0077b6',
+              cyan: '#0095d9',
+              soft: '#e6f4fa',
+              gold: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .app-frame {
+      max-width: 420px;
+      margin: 1.5rem auto;
+      border: 10px solid #0f172a;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      background: #f8fafc;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-frame .web-only { display: none !important; }
+    .app-frame .app-nav { display: flex !important; }
+    .app-frame .app-scroll { flex: 1; overflow-y: auto; max-height: 620px; }
+    .area-badge-A { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+    .area-badge-B { background: #fdf2f8; color: #be185d; border-color: #f9a8d4; }
+    .area-badge-C { background: #fefce8; color: #a16207; border-color: #fde047; }
+    .area-badge-D { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+    .area-badge-E { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    .area-badge-F { background: #f7fee7; color: #4d7c0f; border-color: #bef264; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Barra de Cambio de Entorno (Web / App) -->
+  <div class="bg-slate-900 text-white text-xs py-2 px-4 sticky top-0 z-50 border-b border-slate-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="font-medium">Proyecto FCI-071-2023 · Universidad de Guayaquil</span>
+      </div>
+      <div class="flex items-center gap-2 bg-slate-800 p-1 rounded-lg">
+        <button id="btnModeWeb" onclick="setMode('web')" class="px-3 py-1 rounded-md font-semibold bg-ug-cyan text-white transition">
+          <i class="fa-solid fa-desktop mr-1"></i> Entorno Web
+        </button>
+        <button id="btnModeApp" onclick="setMode('app')" class="px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition">
+          <i class="fa-solid fa-mobile-screen-button mr-1"></i> Entorno App
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal (cambia de clase en modo App) -->
+  <div id="mainWrapper" class="min-h-screen flex flex-col">
+
+    <!-- Header Institucional UG -->
+    <header class="bg-ug-dark text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white text-ug-dark flex items-center justify-center font-extrabold text-lg shadow">
+            UG
+          </div>
+          <div>
+            <h1 class="font-bold text-base sm:text-lg leading-tight">Universidad de Guayaquil</h1>
+            <p class="text-xs text-sky-200">Transformación Digital · Herramienta SELFIE</p>
+          </div>
+        </div>
+        <nav class="web-only hidden md:flex items-center gap-6 text-sm font-medium">
+          <button onclick="showSection('inicio')" class="nav-link hover:text-sky-300 transition">Inicio</button>
+          <button onclick="showSection('selfie')" class="nav-link hover:text-sky-300 transition">Evaluación SELFIE</button>
+          <button onclick="showSection('resultados')" class="nav-link hover:text-sky-300 transition">Informe & Plan</button>
+          <button onclick="showSection('equipo')" class="nav-link hover:text-sky-300 transition">Investigadores</button>
+          <button onclick="showSection('publicaciones')" class="nav-link hover:text-sky-300 transition">Publicaciones</button>
+        </nav>
+        <button onclick="showSection('selfie')" class="web-only bg-ug-cyan hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shadow">
+          Iniciar SELFIE
+        </button>
+      </div>
+    </header>
+
+    <!-- Área de Contenido Scrollable en Modo App -->
+    <main class="app-scroll flex-1">
+
+      <!-- SECCIÓN: INICIO -->
+      <section id="sec-inicio" class="page-section">
+        <!-- Hero UG -->
+        <div class="bg-gradient-to-br from-ug-primary via-ug-dark to-slate-900 text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-ug-cyan">
+          <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-flex items-center gap-2 bg-white/10 text-sky-200 text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20">
+                <i class="fa-solid fa-award text-amber-400"></i> Proyecto Institucional FCI-071-2023 (2023–2026)
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                Transformación Digital e Innovación Educativa en los Procesos de Enseñanza-Aprendizaje
+              </h2>
+              <p class="text-sm sm:text-base text-sky-100 leading-relaxed">
+                Plataforma interactiva de la <strong>Universidad de Guayaquil</strong> basada en el marco europeo <strong>SELFIE</strong> y las dimensiones <strong>DigCompOrg</strong> para que docentes, directivos y estudiantes diagnostiquen su madurez digital y construyan su Plan de Acción.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="showSection('selfie')" class="bg-ug-cyan hover:bg-sky-500 text-white font-semibold px-5 py-3 rounded-xl transition shadow-lg text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-play"></i> Iniciar Autoevaluación SELFIE
+                </button>
+                <button onclick="showSection('publicaciones')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl border border-white/25 transition text-sm">
+                  Ver Investigaciones UG
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+                <p class="text-3xl font-extrabold text-sky-300">100%</p>
+                <p class="text-xs text-sky-100 mt-1">Objetivos y Presupuesto Ejecutados</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+                <p class="text-3xl font-extrabold text-amber-300">7+</p>
+                <p class="text-xs text-sky-100 mt-1">Artículos Científicos Indexados</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+                <p class="text-3xl font-extrabold text-emerald-300">8</p>
+                <p class="text-xs text-sky-100 mt-1">Investigadores (6 Doc. + 2 Est.)</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+                <p class="text-3xl font-extrabold text-white">6</p>
+                <p class="text-xs text-sky-100 mt-1">Áreas Oficiales SELFIE (A–F)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Dimensiones DigCompOrg -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-xs font-bold uppercase tracking-wider text-ug-primary">Marco Conceptual DigCompOrg</p>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Las 3 Dimensiones de la Transformación Digital</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-orange-500">
+              <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-sitemap text-lg"></i>
+              </div>
+              <h4 class="font-bold text-lg text-slate-900 mb-2">1. Dimensión Organizativa</h4>
+              <p class="text-sm text-slate-600">Liderazgo y gobernanza, colaboración y redes, y desarrollo profesional continuo del claustro docente (Áreas A y C).</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-teal-600">
+              <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-chalkboard-user text-lg"></i>
+              </div>
+              <h4 class="font-bold text-lg text-slate-900 mb-2">2. Dimensión Pedagógica</h4>
+              <p class="text-sm text-slate-600">Contenidos y currículos, prácticas de enseñanza-aprendizaje, evaluación y competencia digital del alumnado (Áreas D, E y F).</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-pink-600">
+              <div class="w-10 h-10 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-server text-lg"></i>
+              </div>
+              <h4 class="font-bold text-lg text-slate-900 mb-2">3. Dimensión Tecnológica</h4>
+              <p class="text-sm text-slate-600">Infraestructura digital y física, dispositivos, conectividad, asistencia técnica y protección de datos (Área B).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: HERRAMIENTA INTERACTIVA SELFIE -->
+      <section id="sec-selfie" class="page-section hidden max-w-4xl mx-auto px-4 sm:px-6 py-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ug-primary">Autoevaluación Oficial Europea</span>
+              <h2 class="text-2xl font-bold text-slate-900 mt-1">Herramienta Interactiva SELFIE</h2>
+            </div>
+            <span id="progressText" class="text-xs font-bold bg-ug-soft text-ug-primary px-3 py-1.5 rounded-full">
+              Paso 1 de 6
+            </span>
+          </div>
+
+          <!-- Configuración Inicial -->
+          <div id="selfie-setup" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-2">1. Nombre de la Institución Educativa</label>
+              <input id="schoolName" type="text" value="Unidad Educativa Minerva" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-ug-cyan focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-2">2. Nivel Educativo</label>
+                <select id="eduLevel" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-ug-cyan">
+                  <option value="secundaria">Educación Secundaria y Bachillerato</option>
+                  <option value="primaria">Educación Primaria</option>
+                  <option value="fp">Formación Profesional</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-2">3. Perfil del Participante</label>
+                <select id="userRole" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:ring-2 focus:ring-ug-cyan">
+                  <option value="profesorado">Profesorado (Docente)</option>
+                  <option value="directivo">Equipo Directivo</option>
+                  <option value="alumnado">Alumnado (Estudiante)</option>
+                </select>
+              </div>
+            </div>
+            <div class="bg-ug-soft border border-sky-200 rounded-xl p-4 text-xs text-ug-dark leading-relaxed">
+              <i class="fa-solid fa-circle-info mr-1"></i>
+              <strong>Escala de valoración (1 a 5):</strong> 1 = Muy en desacuerdo · 2 = En desacuerdo · 3 = Ligeramente de acuerdo · 4 = De acuerdo · 5 = Totalmente de acuerdo. Al finalizar obtendrá su <strong>Informe de Centro</strong> y un <strong>Plan de Acción</strong> automático.
+            </div>
+            <button onclick="startSelfieQuiz()" class="w-full sm:w-auto bg-ug-primary hover:bg-ug-dark text-white font-semibold px-8 py-3 rounded-xl transition shadow">
+              Comenzar Cuestionario <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Cuestionario Dinámico -->
+          <div id="selfie-quiz" class="hidden space-y-6">
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div id="progressBar" class="bg-ug-cyan h-2.5 rounded-full transition-all duration-300" style="width: 16%"></div>
+            </div>
+            <div id="areaHeader" class="rounded-xl border p-4"></div>
+            <div id="questionsContainer" class="space-y-4"></div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+              <button id="btnPrevArea" onclick="changeArea(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+              </button>
+              <button id="btnNextArea" onclick="changeArea(1)" class="px-6 py-2.5 rounded-xl bg-ug-primary hover:bg-ug-dark text-sm font-semibold text-white transition shadow">
+                Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: RESULTADOS Y PLAN DE ACCIÓN -->
+      <section id="sec-resultados" class="page-section hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ug-primary">Informe Interactivo</span>
+              <h2 id="reportTitle" class="text-2xl font-bold text-slate-900">Resultados SELFIE</h2>
+              <p id="reportMeta" class="text-xs text-slate-500 mt-1">Complete la evaluación o visualice el ejemplo de referencia.</p>
+            </div>
+            <button onclick="showSection('selfie')" class="bg-ug-soft text-ug-primary hover:bg-sky-100 text-xs font-bold px-4 py-2 rounded-lg transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Realizar nueva evaluación
+            </button>
+          </div>
+
+          <!-- Puntuación Global -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-ug-dark text-white rounded-2xl p-5 flex flex-col justify-center">
+              <p class="text-xs text-sky-200 uppercase font-semibold">Índice de Madurez Digital</p>
+              <p id="globalScore" class="text-4xl font-extrabold mt-1">3.6 / 5.0</p>
+              <p id="globalLevel" class="text-xs text-sky-300 mt-1">Nivel: En Consolidación</p>
+            </div>
+            <div class="md:col-span-2 bg-slate-50 rounded-2xl p-5 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-800 mb-3">Resumen por Áreas SELFIE (Escala 1–5)</h3>
+              <div id="barsContainer" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Plan de Acción Recomendado -->
+          <div class="border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">
+              <i class="fa-solid fa-list-check text-ug-primary mr-2"></i>Plan de Acción Recomendado (DigCompOrg)
+            </h3>
+            <p class="text-sm text-slate-600 mb-4">Acciones prioritarias generadas automáticamente según las áreas con menor puntuación:</p>
+            <div id="actionPlanContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Certificado -->
+          <div class="mt-8 bg-gradient-to-r from-ug-soft to-sky-50 border border-sky-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-ug-dark text-sm">Certificado de Participación SELFIE — UG</h4>
+              <p class="text-xs text-slate-600">Personalice e imprima su constancia de reflexión digital (los datos no se almacenan).</p>
+            </div>
+            <button onclick="openCertModal()" class="bg-ug-primary hover:bg-ug-dark text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition shadow">
+              <i class="fa-solid fa-certificate mr-1"></i> Generar Certificado
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: EQUIPO DE INVESTIGADORES -->
+      <section id="sec-equipo" class="page-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-ug-primary">Proyecto FCI-071-2023</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Equipo de Investigación</h2>
+          <p class="text-sm text-slate-600 mt-2">Docentes investigadores y estudiantes participantes de la Universidad de Guayaquil.</p>
+        </div>
+
+        <h3 class="text-lg font-bold text-ug-dark mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-user-tie"></i> Director y Docentes Investigadores
+        </h3>
+        <div id="researchersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"></div>
+
+        <h3 class="text-lg font-bold text-ug-dark mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-user-graduate"></i> Estudiantes Participantes
+        </h3>
+        <div id="studentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- SECCIÓN: PUBLICACIONES E INVESTIGACIONES -->
+      <section id="sec-publicaciones" class="page-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-ug-primary">Producción Científica Verificable</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Material e Investigaciones Realizadas</h2>
+          <p class="text-sm text-slate-600 mt-1">Artículos científicos, libros, ponencias y tesis generadas durante la ejecución del proyecto (2023–2026).</p>
+        </div>
+        <div id="publicationsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+    </main>
+
+    <!-- Navegación Inferior (Solo visible en Entorno App) -->
+    <nav class="app-nav hidden bg-white border-t border-slate-200 px-2 py-2 justify-around items-center text-[10px] font-semibold text-slate-500">
+      <button onclick="showSection('inicio')" class="flex flex-col items-center gap-1 hover:text-ug-primary">
+        <i class="fa-solid fa-house text-base"></i><span>Inicio</span>
+      </button>
+      <button onclick="showSection('selfie')" class="flex flex-col items-center gap-1 hover:text-ug-primary">
+        <i class="fa-solid fa-clipboard-check text-base"></i><span>SELFIE</span>
+      </button>
+      <button onclick="showSection('resultados')" class="flex flex-col items-center gap-1 hover:text-ug-primary">
+        <i class="fa-solid fa-chart-simple text-base"></i><span>Informe</span>
+      </button>
+      <button onclick="showSection('equipo')" class="flex flex-col items-center gap-1 hover:text-ug-primary">
+        <i class="fa-solid fa-users text-base"></i><span>Equipo</span>
+      </button>
+      <button onclick="showSection('publicaciones')" class="flex flex-col items-center gap-1 hover:text-ug-primary">
+        <i class="fa-solid fa-book text-base"></i><span>Docs</span>
+      </button>
+    </nav>
+
+    <!-- Footer Web -->
+    <footer class="web-only bg-ug-dark text-sky-100 py-8 px-4 sm:px-6 lg:px-8 border-t border-ug-primary">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-white text-sm">Universidad de Guayaquil · Proyecto FCI-071-2023</p>
+          <p class="text-sky-200 mt-0.5">Facultad de Filosofía, Letras y Ciencias de la Educación · Ciencias Psicológicas</p>
+        </div>
+        <div class="text-center sm:text-right">
+          <p>Director: Dr. John Fernando Granados Romero</p>
+          <p><a href="mailto:john.granadosr@ug.edu.ec" class="underline text-sky-300">john.granadosr@ug.edu.ec</a> · <a href="https://www.ug.edu.ec" target="_blank" class="underline text-sky-300">www.ug.edu.ec</a></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Certificado -->
+  <div id="certModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-bold text-ug-dark">Personalizar Certificado</h3>
+      <p class="text-xs text-slate-600">Ingrese su nombre completo para visualizar su constancia de participación.</p>
+      <input id="certUserName" type="text" placeholder="Ej: Lic. María Pérez" class="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm" />
+      <div id="certPreview" class="hidden border-4 border-ug-primary rounded-xl p-5 text-center bg-sky-50/40 space-y-2">
+        <p class="text-xs font-bold uppercase tracking-widest text-ug-primary">Universidad de Guayaquil · FCI-071-2023</p>
+        <p class="text-sm text-slate-600">Certifica que:</p>
+        <p id="certNameDisplay" class="text-xl font-extrabold text-ug-dark"></p>
+        <p class="text-xs text-slate-600">ha completado la autoevaluación digital <strong>SELFIE</strong> para la transformación e innovación educativa.</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeCertModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cerrar</button>
+        <button onclick="generateCert()" class="px-4 py-2 text-xs font-semibold bg-ug-primary text-white rounded-lg hover:bg-ug-dark">Mostrar Certificado</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos oficiales de las 6 Áreas SELFIE
+    const selfieAreas = [
+      {
+        code: 'A',
+        title: 'Área A: Liderazgo',
+        dim: 'Organizativa',
+        desc: 'Papel del liderazgo en la integración de las tecnologías digitales a nivel de centro educativo.',
+        action: 'Establecer un protocolo de bienvenida digital docente y un grupo de trabajo para la estrategia digital del centro.',
+        questions: [
+          { id: 'A1', name: 'Estrategia digital', text: 'En nuestro centro contamos con una estrategia digital.' },
+          { id: 'A2', name: 'Desarrollo con profesores', text: 'Nuestro equipo directivo involucra al profesorado en el desarrollo de la estrategia digital.' },
+          { id: 'A3', name: 'Nuevas modalidades', text: 'Se apoya a los profesores para que exploren nuevas formas de enseñanza con tecnologías digitales.' },
+          { id: 'A4', name: 'Evaluación del progreso', text: 'Evaluamos nuestros progresos en enseñanza y aprendizaje con tecnologías digitales.' }
+        ]
+      },
+      {
+        code: 'B',
+        title: 'Área B: Infraestructura y Equipamiento',
+        dim: 'Tecnológica',
+        desc: 'Infraestructura adecuada, fiable y segura (equipos, conectividad, asistencia técnica).',
+        action: 'Planificar semanalmente el uso del equipamiento (ratios 1:2 o 1:3) y crear una guía rápida de incidencias TIC.',
+        questions: [
+          { id: 'B1', name: 'Infraestructura', text: 'La infraestructura digital respalda la enseñanza y el aprendizaje con tecnologías digitales.' },
+          { id: 'B2', name: 'Dispositivos para enseñanza', text: 'Existen dispositivos digitales suficientes que puedo utilizar en mi labor docente.' },
+          { id: 'B3', name: 'Acceso a internet', text: 'En nuestro centro se facilita acceso a internet fiable para la enseñanza y el aprendizaje.' },
+          { id: 'B4', name: 'Asistencia técnica', text: 'Se dispone de asistencia técnica cuando surgen problemas con las tecnologías digitales.' }
+        ]
+      },
+      {
+        code: 'C',
+        title: 'Área C: Desarrollo Profesional Continuo (DPC)',
+        dim: 'Organizativa',
+        desc: 'Formación continua e intercambio de experiencias para el uso pedagógico de las TIC.',
+        action: 'Generar un cronograma de microformaciones internas y un portafolio docente de experiencias innovadoras.',
+        questions: [
+          { id: 'C1', name: 'Necesidades de DPC', text: 'Se reflexiona con el profesorado sobre sus necesidades de formación en tecnologías digitales.' },
+          { id: 'C2', name: 'Participación en DPC', text: 'El profesorado tiene acceso a oportunidades de desarrollo profesional continuo digital.' },
+          { id: 'C3', name: 'Intercambio de experiencias', text: 'Se fomenta el intercambio de experiencias dentro del centro sobre la enseñanza con TIC.' }
+        ]
+      },
+      {
+        code: 'D',
+        title: 'Área D: Enseñanza y Aprendizaje',
+        dim: 'Pedagógica',
+        desc: 'Competencias digitales docentes y prácticas activas aplicadas en el aula.',
+        action: 'Consensuar herramientas colaborativas, crear contenidos digitales y promover tertulias tipo CaféTIC.',
+        questions: [
+          { id: 'D1', name: 'Recursos en línea', text: 'Busco y utilizo recursos educativos digitales en internet para preparar mis clases.' },
+          { id: 'D2', name: 'Creación de recursos', text: 'Creo recursos digitales propios para reforzar mi método de enseñanza.' },
+          { id: 'D3', name: 'Entornos virtuales', text: 'Utilizo entornos virtuales de aprendizaje con el alumnado.' },
+          { id: 'D6', name: 'Adaptación individual', text: 'Utilizo tecnologías digitales para adaptar la enseñanza a las necesidades del alumnado.' },
+          { id: 'D9', name: 'Colaboración', text: 'Utilizo tecnologías digitales para facilitar el trabajo colaborativo entre estudiantes.' }
+        ]
+      },
+      {
+        code: 'E',
+        title: 'Área E: Prácticas de Evaluación',
+        dim: 'Pedagógica',
+        desc: 'Evaluación centrada en el estudiante, personalizada y con retroalimentación digital.',
+        action: 'Diseñar un banco común de rúbricas digitales y promover autoevaluación y coevaluación en plataformas.',
+        questions: [
+          { id: 'E1', name: 'Evaluación digital', text: 'Utilizamos tecnologías digitales para fines de evaluación formativa y sumativa.' },
+          { id: 'E2', name: 'Evaluación de habilidades', text: 'Se emplean tecnologías digitales para evaluar las habilidades prácticas del alumnado.' },
+          { id: 'E3', name: 'Retroalimentación', text: 'Utilizo tecnologías digitales para facilitar retroalimentación adecuada al alumnado.' },
+          { id: 'E4', name: 'Autorreflexión', text: 'Se usan herramientas digitales para que el alumnado reflexione sobre su aprendizaje.' }
+        ]
+      },
+      {
+        code: 'F',
+        title: 'Área F: Competencias Digitales del Alumnado',
+        dim: 'Pedagógica',
+        desc: 'Uso seguro, creativo, responsable y crítico de la tecnología por parte de los estudiantes.',
+        action: 'Capacitar al alumnado en verificación de fuentes, derechos de autor, citas y creación de contenido propio.',
+        questions: [
+          { id: 'F1', name: 'Habilidades transversales', text: 'El alumnado desarrolla habilidades digitales aplicadas en diferentes asignaturas.' },
+          { id: 'F2', name: 'Comportamiento seguro', text: 'El alumnado aprende a actuar de manera segura en internet.' },
+          { id: 'F4', name: 'Calidad de información', text: 'El alumnado aprende a comprobar si la información en internet es fiable y precisa.' },
+          { id: 'F6', name: 'Creación de contenidos', text: 'El alumnado aprende a crear contenidos digitales originales.' }
+        ]
+      }
+    ];
+
+    // Datos oficiales del Informe FCI-071-2023
+    const researchers = [
+      { name: 'Dr. John Fernando Granados Romero', role: 'Director del Proyecto', faculty: 'Filosofía y Letras de la Educación', career: 'Pedagogía de las Ciencias Experimentales - Informática', email: 'john.granadosr@ug.edu.ec', since: '14/09/2023' },
+      { name: 'Carlos Isaac Barros Bastidas', role: 'Investigador', faculty: 'Filosofía y Letras de la Educación', career: 'Educación Básica', since: '14/09/2023' },
+      { name: 'Jaime Gabriel Espinosa Izquierdo', role: 'Investigador', faculty: 'Filosofía y Letras de la Educación', career: 'Informática', since: '14/09/2023' },
+      { name: 'Catalina Vitelia Vargas Pérez', role: 'Investigadora', faculty: 'Filosofía y Letras de la Educación', career: 'Historia y Geografía', since: '14/09/2023' },
+      { name: 'Jacinto Camilo Coronel Escobar', role: 'Investigador', faculty: 'Ciencias Psicológicas', career: 'Psicología', since: '14/09/2023' },
+      { name: 'Gisella Iliana Alvarado Ferreti', role: 'Investigadora', faculty: 'Filosofía y Letras de la Educación', career: 'Educación Básica', since: '14/09/2023' }
+    ];
+
+    const students = [
+      { name: 'Pedro Luis González Tomalá', faculty: 'Filosofía y Letras de la Educación', career: 'Informática' },
+      { name: 'Jean Carlos Foronda Morán', faculty: 'Filosofía y Letras de la Educación', career: 'Informática' }
+    ];
+
+    const publications = [
+      { type: 'Artículo Regional', title: 'Impact of digital transformation on academic performance: A study at the Minerva Educational Unit (2023)', authors: 'Granados, Vargas, Barros', url: 'https://revista-iberoamericana.org/index.php/es/article/view/286/663' },
+      { type: 'Artículo Regional', title: 'Diseño y Validación de un Instrumento para Medir Competencias en Gestión de Información Científica', authors: 'Espinosa Izquierdo', url: 'https://revistas.ug.edu.ec/index.php/conug/es/article/view/1963' },
+      { type: 'Artículo Regional', title: 'Inteligencia artificial en lengua y literatura en la educación. Una revisión sistemática', authors: 'Alvarado Ferretti', url: 'https://reciamuc.com/index.php/reciamuc/article/view/1546' },
+      { type: 'Artículo Regional', title: 'Innovation and challenges in the creation of digital contents: A study of the virtual classroom at UG', authors: 'Granados, Vargas', url: 'http://revistasdigitales.utelvt.edu.ec/revista/index.php/repique/article/view/323' },
+      { type: 'Artículo Regional', title: 'Evaluación de la adaptación docente al uso de tecnologías educativas en el aula (Aceptado)', authors: 'Granados Romero', url: 'https://www.reincisol.com/ojs/index.php/reincisol/article/view/779' },
+      { type: 'Libro', title: 'Transformación digital e innovación educativa en la Unidad Educativa Minerva', authors: 'Equipo FCI-071-2023', url: 'https://dialnet.unirioja.es/servlet/libro?codigo=1018756' },
+      { type: 'Capítulo de Libro', title: 'Innovación educativa y transformación del conocimiento en la era digital', authors: 'Espinosa, Coronel (Ed. Uleam)', url: 'https://libros.uleam.edu.ec/producto/innovacion-educativa-y-transformacion-del-conocimiento-en-la-era-digital/' },
+      { type: 'Tesis de Grado (APK)', title: 'Competencias digitales en pensamiento histórico · Historia 1 BGU', authors: 'Repositorio UG', url: 'https://repositorio.ug.edu.ec/items/c50a722f-7816-4342-93d3-b9ea0b7b2595' }
+    ];
+
+    let currentAreaIndex = 0;
+    let answers = {};
+
+    function setMode(mode) {
+      const wrapper = document.getElementById('mainWrapper');
+      const btnWeb = document.getElementById('btnModeWeb');
+      const btnApp = document.getElementById('btnModeApp');
+      if (mode === 'app') {
+        wrapper.classList.add('app-frame');
+        btnApp.classList.add('bg-ug-cyan', 'text-white');
+        btnApp.classList.remove('text-slate-300');
+        btnWeb.classList.remove('bg-ug-cyan', 'text-white');
+        btnWeb.classList.add('text-slate-300');
+      } else {
+        wrapper.classList.remove('app-frame');
+        btnWeb.classList.add('bg-ug-cyan', 'text-white');
+        btnWeb.classList.remove('text-slate-300');
+        btnApp.classList.remove('bg-ug-cyan', 'text-white');
+        btnApp.classList.add('text-slate-300');
+      }
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'resultados' && Object.keys(answers).length === 0) {
+        renderSampleResults();
+      }
+    }
+
+    function startSelfieQuiz() {
+      currentAreaIndex = 0;
+      document.getElementById('selfie-setup').classList.add('hidden');
+      document.getElementById('selfie-quiz').classList.remove('hidden');
+      renderArea();
+    }
+
+    function renderArea() {
+      const area = selfieAreas[currentAreaIndex];
+      document.getElementById('progressText').textContent = `Área ${currentAreaIndex + 1} de ${selfieAreas.length}`;
+      document.getElementById('progressBar').style.width = `${((currentAreaIndex + 1) / selfieAreas.length) * 100}%`;
+
+      const header = document.getElementById('areaHeader');
+      header.className = `rounded-xl border p-4 area-badge-${area.code}`;
+      header.innerHTML = `<p class="text-xs font-bold uppercase">${area.dim} · ${area.title}</p><p class="text-sm mt-1">${area.desc}</p>`;
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = area.questions.map(q => {
+        const val = answers[q.id] || 3;
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+            <p class="text-xs font-bold text-ug-primary">${q.id} · ${q.name}</p>
+            <p class="text-sm font-medium text-slate-800 mt-1 mb-3">${q.text}</p>
+            <div class="flex flex-wrap gap-2">
+              ${[1, 2, 3, 4, 5].map(n => `
+                <button onclick="selectAnswer('${q.id}', ${n})" id="btn-${q.id}-${n}"
+                  class="px-3.5 py-2 rounded-lg text-xs font-bold border transition ${val === n ? 'bg-ug-primary text-white border-ug-primary' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                  ${n}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('btnPrevArea').style.visibility = currentAreaIndex === 0 ? 'hidden' : 'visible';
+      document.getElementById('btnNextArea').innerHTML = currentAreaIndex === selfieAreas.length - 1
+        ? 'Ver Informe <i class="fa-solid fa-chart-simple ml-1"></i>'
+        : 'Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>';
+    }
+
+    function selectAnswer(qId, value) {
+      answers[qId] = value;
+      [1, 2, 3, 4, 5].forEach(n => {
+        const btn = document.getElementById(`btn-${qId}-${n}`);
+        if (btn) {
+          if (n === value) {
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border transition bg-ug-primary text-white border-ug-primary';
+          } else {
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+          }
+        }
+      });
+    }
+
+    function changeArea(delta) {
+      if (delta === 1 && currentAreaIndex === selfieAreas.length - 1) {
+        computeResults();
+        showSection('resultados');
+        return;
+      }
+      currentAreaIndex = Math.max(0, Math.min(selfieAreas.length - 1, currentAreaIndex + delta));
+      renderArea();
+    }
+
+    function renderSampleResults() {
+      const sample = { A: 3.7, B: 3.1, C: 3.5, D: 3.9, E: 3.4, F: 4.0 };
+      displayResults(sample, 'Unidad Educativa Minerva (Ejemplo Referencial)');
+    }
+
+    function computeResults() {
+      const school = document.getElementById('schoolName').value || 'Institución Educativa';
+      const scores = {};
+      selfieAreas.forEach(area => {
+        let sum = 0;
+        area.questions.forEach(q => sum += (answers[q.id] || 3));
+        scores[area.code] = Number((sum / area.questions.length).toFixed(1));
+      });
+      displayResults(scores, school);
+    }
+
+    function displayResults(scores, school) {
+      const vals = Object.values(scores);
+      const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+      document.getElementById('reportTitle').textContent = `Informe SELFIE — ${school}`;
+      document.getElementById('reportMeta').textContent = `Generado el ${new Date().toLocaleDateString('es-EC')} · Proyecto FCI-071-2023`;
+      document.getElementById('globalScore').textContent = `${avg} / 5.0`;
+      document.getElementById('globalLevel').textContent = avg >= 4 ? 'Nivel: Avanzado / Innovador' : avg >= 3 ? 'Nivel: En Consolidación' : 'Nivel: Inicial';
+
+      document.getElementById('barsContainer').innerHTML = selfieAreas.map(area => {
+        const s = scores[area.code];
+        const pct = (s / 5) * 100;
+        const color = s >= 4 ? 'bg-emerald-500' : s >= 3 ? 'bg-ug-cyan' : 'bg-amber-500';
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>${area.title}</span><span>${s} / 5.0</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div class="${color} h-2.5 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sorted = [...selfieAreas].sort((a, b) => scores[a.code] - scores[b.code]).slice(0, 4);
+      document.getElementById('actionPlanContainer').innerHTML = sorted.map(area => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-white">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold px-2 py-0.5 rounded area-badge-${area.code}">${area.dim}</span>
+            <span class="text-xs font-bold text-slate-500">${scores[area.code]} / 5</span>
+          </div>
+          <h4 class="font-bold text-sm text-slate-900">${area.title}</h4>
+          <p class="text-xs text-slate-600 mt-1">${area.action}</p>
+        </div>
+      `).join('');
+    }
+
+    function openCertModal() {
+      document.getElementById('certModal').classList.remove('hidden');
+      document.getElementById('certModal').classList.add('flex');
+    }
+    function closeCertModal() {
+      document.getElementById('certModal').classList.add('hidden');
+      document.getElementById('certModal').classList.remove('flex');
+    }
+    function generateCert() {
+      const name = document.getElementById('certUserName').value.trim() || 'Docente Participante';
+      document.getElementById('certNameDisplay').textContent = name;
+      document.getElementById('certPreview').classList.remove('hidden');
+    }
+
+    // Inicializar listas de investigadores y publicaciones
+    window.onload = function () {
+      document.getElementById('researchersGrid').innerHTML = researchers.map(r => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-ug-soft text-ug-primary mb-2">${r.role}</span>
+          <h4 class="font-bold text-sm text-slate-900">${r.name}</h4>
+          <p class="text-xs text-slate-600 mt-1">${r.faculty}</p>
+          <p class="text-xs text-slate-500">${r.career}</p>
+          <p class="text-[11px] text-slate-400 mt-2">Ingreso: ${r.since}${r.email ? ` · ${r.email}` : ''}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('studentsGrid').innerHTML = students.map(s => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full bg-sky-100 text-ug-primary flex items-center justify-center font-bold">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">${s.name}</h4>
+            <p class="text-xs text-slate-600">${s.faculty} · ${s.career}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('publicationsList').innerHTML = publications.map(p => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-ug-primary mb-2">${p.type}</span>
+            <h4 class="font-bold text-sm text-slate-900 leading-snug">${p.title}</h4>
+            <p class="text-xs text-slate-500 mt-1">${p.authors}</p>
+          </div>
+          <a href="${p.url}" target="_blank" class="text-xs font-semibold text-ug-primary hover:underline inline-flex items-center gap-1">
+            Abrir publicación <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      `).join('');
+    };
+  </script>
+</body>
+</html>

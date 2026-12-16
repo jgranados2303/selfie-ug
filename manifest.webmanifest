@@ -1,0 +1,19 @@
+{
+  "name": "SELFIE UG — Transformación Digital Educativa",
+  "short_name": "SELFIE UG",
+  "description": "Autoevaluación SELFIE, informe y plan de acción del proyecto FCI-071-2023 de la Universidad de Guayaquil.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#00385c",
+  "theme_color": "#00385c",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
